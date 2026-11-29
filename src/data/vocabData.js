@@ -304,16 +304,31 @@ export default {
       { vn: "Bông tắm", en: "Loofah" },
       { vn: "Bồn cầu", en: "Toilet" }
     ]
+  },
+  "colors_expert": {
+    title: "Colors",
+    type: "free",
+    words: [
+      { vn: "Đỏ", en: "Red" },
+      { vn: "Xanh dương / Xanh da trời", en: "Blue / Sky blue" },
+      { vn: "Xanh lá (cây)", en: "Green" },
+      { vn: "Vàng", en: "Yellow" },
+      { vn: "Trắng", en: "White" },
+      { vn: "Đen", en: "Black" },
+      { vn: "Hồng", en: "Pink" },
+      { vn: "Cam", en: "Orange" },
+      { vn: "Nâu", en: "Brown" },
+      { vn: "Tím", en: "Purple" }
+    ]
   }
-  
   ,"frequency_expert": {
     title: "Frequency",
     type: "free",
     words: [
       { vn: "Luôn (luôn)", en: "Always" },
-      { vn: "Thường xuyên/ hay", en: "Frequently / Often" },
-      { vn: "Thường", en: "Usually" },
-      { vn: "Đôi khi / Thỉnh thoảng / Lâu lâu", en: "Sometimes / Occasionally" },
+{ vn: "Thường xuyên/ Hay", en: "Usually" },
+      { vn: "Thường", en: "Often / Frequently" },
+            { vn: "Đôi khi / Thỉnh thoảng / Lâu lâu", en: "Sometimes / Occasionally" },
       { vn: "Ít khi / Hiếm khi", en: "Seldom / Rarely" },
       { vn: "Không bao giờ", en: "Never" }
     ]

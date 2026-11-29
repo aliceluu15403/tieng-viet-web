@@ -73,6 +73,31 @@ const otherLessons = [...sameLevelLessons].sort(() => Math.random() - 0.5).slice
           <source src={lesson.southern.audioUrl} type="audio/wav" />
           Your browser does not support the audio element.
         </audio>
+
+        <!-- TUA GỌN: - [số], + [số] bên trái | [sec] Go to sec + trạng thái bên phải -->
+        <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center rounded-xl border border-stone-300 bg-stone-50 overflow-hidden">
+              <button type="button" id="seek-back-btn" class="px-3 py-1.5 font-black text-slate-900 hover:bg-stone-200 cursor-pointer transition">−</button>
+              <input id="seek-back-sec" type="number" min="1" max="3600" placeholder="s" class="w-14 py-1.5 bg-transparent text-slate-900 font-extrabold text-sm text-center outline-none" />
+            </div>
+
+            <div class="inline-flex items-center rounded-xl border border-stone-300 bg-stone-50 overflow-hidden">
+              <button type="button" id="seek-fwd-btn" class="px-3 py-1.5 font-black text-slate-900 hover:bg-stone-200 cursor-pointer transition">+</button>
+              <input id="seek-fwd-sec" type="number" min="1" max="3600" placeholder="s" class="w-14 py-1.5 bg-transparent text-slate-900 font-extrabold text-sm text-center outline-none" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 ml-auto">
+            <div class="inline-flex items-center gap-1.5">
+              <input id="seek-target-sec" type="number" min="0" max="3600" placeholder="sec" class="w-16 px-2 py-1.5 rounded-xl border border-stone-300 bg-stone-50 text-slate-900 font-extrabold text-sm text-center outline-none focus:border-slate-900" />
+              <button type="button" id="seek-go" class="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm cursor-pointer transition">
+                Go to sec
+              </button>
+            </div>
+            <span id="seek-msg" class="text-xs font-bold text-stone-500 min-w-[3.25rem] text-right"></span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -295,6 +320,51 @@ const otherLessons = [...sameLevelLessons].sort(() => Math.random() - 0.5).slice
     const transcriptNorth = document.getElementById('transcript-north');
     const transcriptSouth = document.getElementById('transcript-south');
 
+    const backSecInput = document.getElementById('seek-back-sec');
+    const fwdSecInput = document.getElementById('seek-fwd-sec');
+    const targetSecInput = document.getElementById('seek-target-sec');
+    const seekMsg = document.getElementById('seek-msg');
+
+    const getActivePlayer = () =>
+      audioSouth && !audioSouth.classList.contains('hidden') ? audioSouth : audioNorth;
+
+    const seekToTime = (seconds) => {
+      const player = getActivePlayer();
+      if (!player || !Number.isFinite(seconds)) return;
+
+      const maxDur = Number.isFinite(player.duration) ? player.duration : Infinity;
+      const clamped = Math.max(0, Math.min(maxDur, seconds));
+
+      player.currentTime = clamped;
+      player.play().catch(() => {});
+      if (seekMsg) seekMsg.textContent = `→ ${Math.floor(clamped)}s`;
+    };
+
+    const triggerBack = () => {
+      const player = getActivePlayer();
+      const s = parseFloat(backSecInput?.value || '');
+      if (player && Number.isFinite(s) && s > 0) seekToTime(player.currentTime - s);
+    };
+
+    const triggerFwd = () => {
+      const player = getActivePlayer();
+      const s = parseFloat(fwdSecInput?.value || '');
+      if (player && Number.isFinite(s) && s > 0) seekToTime(player.currentTime + s);
+    };
+
+    const triggerGo = () => {
+      const s = parseFloat(targetSecInput?.value || '');
+      if (Number.isFinite(s) && s >= 0) seekToTime(s);
+    };
+
+    document.getElementById('seek-back-btn')?.addEventListener('click', triggerBack);
+    document.getElementById('seek-fwd-btn')?.addEventListener('click', triggerFwd);
+    document.getElementById('seek-go')?.addEventListener('click', triggerGo);
+
+    backSecInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); triggerBack(); } });
+    fwdSecInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); triggerFwd(); } });
+    targetSecInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); triggerGo(); } });
+
     let currentRegion = 'north';
 
     if (btnNorth && btnSouth) {
@@ -318,6 +388,7 @@ const otherLessons = [...sameLevelLessons].sort(() => Math.random() - 0.5).slice
         transcriptSection.classList.add('hidden');
         transcriptNorth.classList.add('hidden');
         transcriptSouth.classList.add('hidden');
+        if (seekMsg) seekMsg.textContent = '';
       });
 
       btnSouth.addEventListener('click', () => {
@@ -340,6 +411,7 @@ const otherLessons = [...sameLevelLessons].sort(() => Math.random() - 0.5).slice
         transcriptSection.classList.add('hidden');
         transcriptNorth.classList.add('hidden');
         transcriptSouth.classList.add('hidden');
+        if (seekMsg) seekMsg.textContent = '';
       });
     }
 
