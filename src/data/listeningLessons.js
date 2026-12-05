@@ -733,8 +733,8 @@ quizNorth: [
     quizNorth: [
       ["1. Gia đình hiện đang sống ở đâu?", ["Hà Nội", "Đà Nẵng", "Nghệ An", "Quê"], 3, "Parents still live in the hometown: \"bố mẹ vẫn ở quê\"."],
       ["2. Có mấy anh chị em?", ["Hai", "Ba", "Bốn", "Năm"], 1, "There are three siblings: \"Ba anh chị em đều đi học rồi làm việc xa nhà\"."],
-      ["3. Anh hai đang làm ở đâu?", ["Miền Bắc", "Miền Trung", "Miền Nam", "Nước ngoài"], 1, "The eldest brother works in the Central: \"Anh cả đang làm ở miền Trung\"."],
-      ["4. Đã ở Thành phố Hồ Chí Minh bao lâu?", ["Gần hai năm", "Gần ba năm", "Gần bốn năm", "Hơn năm năm"], 2, "Has lived in Ho Chi Minh City for nearly four years: \"gần bốn năm rồi\"."],
+      ["3. Anh cả đang làm ở đâu?", ["Miền Bắc", "Miền Trung", "Miền Nam", "Nước ngoài"], 1, "The eldest brother works in the Central: \"Anh cả đang làm ở miền Trung\"."],
+      ["4. Đã ở Hà Nội bao lâu?", ["Gần hai năm", "Gần ba năm", "Gần bốn năm", "Hơn năm năm"], 2, "Has lived in Hanoi for nearly four years: \"gần bốn năm rồi\"."],
       ["5. Xa nhà nghĩa là gì?", ["Away from home", "Staying at home", "Moving abroad"], 0, "Away from home means xa nhà."]
     ],
     quizSouth: [
