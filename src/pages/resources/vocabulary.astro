@@ -659,11 +659,12 @@ const freeTopics = Object.entries(allTopics).filter(([_, topic]) => topic.type =
         document.getElementById('match-setup').style.display = 'flex';
       });
 
-      // ================= 3. MCQS =================
+// ================= 3. MCQS =================
       let mcqQuestions = [];
       let mcqIndex = 0;
       let mcqScore = 0;
       let mcqAnswered = false;
+      let currentMcqMode = 'vn2en'; // 'vn2en' | 'en2vn'
 
       const initMcqs = () => {
         const panel = document.getElementById('game-mcqs');
@@ -674,6 +675,7 @@ const freeTopics = Object.entries(allTopics).filter(([_, topic]) => topic.type =
         mcqIndex = 0;
         mcqScore = 0;
 
+        // Luôn chỉ đọc âm thanh tiếng Việt của từ hiện tại
         document.getElementById('speakMcqBtn').addEventListener('click', () => {
           if (mcqQuestions[mcqIndex]) speakWord(mcqQuestions[mcqIndex].vn);
         });
@@ -689,33 +691,49 @@ const freeTopics = Object.entries(allTopics).filter(([_, topic]) => topic.type =
 
         mcqAnswered = false;
         const current = mcqQuestions[mcqIndex];
+        currentMcqMode = (vocabData.length > 1 && Math.random() < 0.5) ? 'en2vn' : 'vn2en';
+
+        const promptLabel = document.querySelector('#game-mcqs .uppercase');
+        const getVal = (item, mode) => (mode === 'en2vn' ? item.vn : item.en);
+        const getPrompt = (item, mode) => (mode === 'en2vn' ? item.en : item.vn);
+
+        if (promptLabel) {
+          promptLabel.textContent = currentMcqMode === 'en2vn'
+            ? 'WHICH VIETNAMESE WORD MEANS THIS?'
+            : 'WHAT IS THE CORRECT MEANING?';
+        }
+
         document.getElementById('mcq-progress').textContent = `${mcqIndex + 1} / ${mcqQuestions.length}`;
         document.getElementById('mcq-score-box').textContent = `Score: ${mcqScore}`;
-        document.getElementById('mcq-word').textContent = current.vn;
+        document.getElementById('mcq-word').textContent = getPrompt(current, currentMcqMode);
         document.getElementById('mcq-feedback-area').innerHTML = '';
 
-        const distractors = shuffleArray(vocabData.filter(w => w.vn !== current.vn)).slice(0, 3);
+        const correctText = getVal(current, currentMcqMode);
+        const distractors = shuffleArray(
+          vocabData.filter(w => getVal(w, currentMcqMode) !== correctText)
+        ).slice(0, 3);
         const choices = shuffleArray([current, ...distractors]);
 
         const optionsContainer = document.getElementById('mcq-options');
         optionsContainer.innerHTML = '';
 
         choices.forEach(choice => {
+          const choiceText = getVal(choice, currentMcqMode);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'w-full p-3.5 rounded-2xl border-2 border-stone-200 bg-stone-50/50 hover:border-red-300 hover:bg-red-50/40 font-extrabold text-slate-800 text-xs sm:text-sm transition cursor-pointer text-center';
-          btn.textContent = choice.en;
+          btn.textContent = choiceText;
 
           btn.addEventListener('click', () => {
             if (mcqAnswered) return;
             mcqAnswered = true;
 
-            const isCorrect = choice.vn === current.vn;
+            const isCorrect = choiceText === correctText;
             const allBtns = optionsContainer.querySelectorAll('button');
             allBtns.forEach(b => {
               b.disabled = true;
               b.classList.remove('hover:border-red-300', 'hover:bg-red-50/40');
-              if (b.textContent === current.en) {
+              if (b.textContent === correctText) {
                 b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
               }
             });
@@ -738,7 +756,7 @@ const freeTopics = Object.entries(allTopics).filter(([_, topic]) => topic.type =
               area.innerHTML = `
                 <div class="space-y-3 pt-1">
                   <div class="text-red-600 font-extrabold text-xs sm:text-sm">
-                    ❌ Incorrect! Correct answer: <span class="underline">${current.en}</span>
+                    ❌ Incorrect! Correct answer: <span class="underline">${correctText}</span>
                   </div>
                   <button type="button" id="mcqContinueBtn" class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-black rounded-xl text-xs sm:text-sm shadow-md cursor-pointer transition">
                     Continue →
@@ -755,184 +773,6 @@ const freeTopics = Object.entries(allTopics).filter(([_, topic]) => topic.type =
           optionsContainer.appendChild(btn);
         });
       };
-
-      // ================= 4. SCRAMBLE =================
-      let scrQuestions = [];
-      let scrIndex = 0;
-      let scrScore = 0;
-      let scrLocked = false;
-
-      const scrambleText = (str) => {
-        const chars = str.split('');
-        if (chars.length <= 1) return str;
-        let scrambled = shuffleArray(chars).join('');
-        let tries = 0;
-        while (scrambled.toLowerCase() === str.toLowerCase() && tries < 10) {
-          scrambled = shuffleArray(chars).join('');
-          tries++;
-        }
-        return scrambled;
-      };
-
-      const initScramble = () => {
-        const panel = document.getElementById('game-scramble');
-        panel.innerHTML = originalPanelHtml['game-scramble'];
-        bindGuideBtns(panel);
-
-        scrQuestions = shuffleArray(vocabData);
-        scrIndex = 0;
-        scrScore = 0;
-
-        document.getElementById('speakScrBtn').addEventListener('click', () => {
-          if (scrQuestions[scrIndex]) speakWord(scrQuestions[scrIndex].vn);
-        });
-        document.getElementById('checkScrambleBtn').addEventListener('click', checkScrambleAnswer);
-        document.getElementById('scramble-input').addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') checkScrambleAnswer();
-        });
-
-        renderScrambleQuestion();
-      };
-
-      const renderScrambleQuestion = () => {
-        if (scrIndex >= scrQuestions.length) {
-          renderCompletionScreen('game-scramble', initScramble, `Score: ${scrScore} / ${scrQuestions.length}`);
-          return;
-        }
-
-        scrLocked = false;
-        const current = scrQuestions[scrIndex];
-        document.getElementById('scramble-progress').textContent = `${scrIndex + 1} / ${scrQuestions.length}`;
-        document.getElementById('scramble-score-box').textContent = `Score: ${scrScore}`;
-        document.getElementById('scramble-hint').textContent = current.en;
-        document.getElementById('scramble-letters').textContent = scrambleText(current.vn);
-        
-        const input = document.getElementById('scramble-input');
-        const checkBtn = document.getElementById('checkScrambleBtn');
-        input.value = '';
-        input.disabled = false;
-        checkBtn.disabled = false;
-        document.getElementById('scramble-feedback').innerHTML = '';
-        input.focus();
-      };
-
-      const checkScrambleAnswer = () => {
-        if (scrLocked) return;
-        const current = scrQuestions[scrIndex];
-        const input = document.getElementById('scramble-input');
-        const checkBtn = document.getElementById('checkScrambleBtn');
-        const fb = document.getElementById('scramble-feedback');
-        const userAns = input.value.trim().toLowerCase();
-
-        if (!userAns) return;
-        scrLocked = true;
-        input.disabled = true;
-        checkBtn.disabled = true;
-
-        if (userAns === current.vn.trim().toLowerCase()) {
-          playSound('correct');
-          scrScore++;
-          document.getElementById('scramble-score-box').textContent = `Score: ${scrScore}`;
-          fb.innerHTML = `<span class="text-emerald-600 font-extrabold">✅ Correct! (${current.vn})</span>`;
-          setTimeout(() => {
-            scrIndex++;
-            renderScrambleQuestion();
-          }, 800);
-        } else {
-          playSound('incorrect');
-          fb.innerHTML = `<span class="text-red-600 font-extrabold">❌ Incorrect! Correct word: <strong class="underline">${current.vn}</strong></span>`;
-        }
-      };
-
-      // ================= 5. TRUE / FALSE =================
-      let tfQuestions = [];
-      let tfIndex = 0;
-      let tfScore = 0;
-      let tfLocked = false;
-      let currentTfIsTrue = true;
-
-      const initTrueFalse = () => {
-        const panel = document.getElementById('game-truefalse');
-        panel.innerHTML = originalPanelHtml['game-truefalse'];
-        bindGuideBtns(panel);
-
-        tfQuestions = shuffleArray(vocabData);
-        tfIndex = 0;
-        tfScore = 0;
-
-        document.getElementById('speakTfBtn').addEventListener('click', () => {
-          if (tfQuestions[tfIndex]) speakWord(tfQuestions[tfIndex].vn);
-        });
-        document.getElementById('tfTrueBtn').addEventListener('click', () => handleTfChoice(true));
-        document.getElementById('tfFalseBtn').addEventListener('click', () => handleTfChoice(false));
-
-        renderTfQuestion();
-      };
-
-      const renderTfQuestion = () => {
-        if (tfIndex >= tfQuestions.length) {
-          renderCompletionScreen('game-truefalse', initTrueFalse, `Score: ${tfScore} / ${tfQuestions.length}`);
-          return;
-        }
-
-        tfLocked = false;
-        const current = tfQuestions[tfIndex];
-        document.getElementById('tf-progress').textContent = `${tfIndex + 1} / ${tfQuestions.length}`;
-        document.getElementById('tf-score-box').textContent = `Score: ${tfScore}`;
-        document.getElementById('tf-word').textContent = current.vn;
-        document.getElementById('tf-feedback').innerHTML = '';
-
-        const trueBtn = document.getElementById('tfTrueBtn');
-        const falseBtn = document.getElementById('tfFalseBtn');
-        trueBtn.disabled = false;
-        falseBtn.disabled = false;
-
-        if (vocabData.length > 1 && Math.random() < 0.5) {
-          currentTfIsTrue = false;
-          const others = vocabData.filter(w => w.vn !== current.vn);
-          const randomWrong = others[Math.floor(Math.random() * others.length)];
-          document.getElementById('tf-meaning').textContent = randomWrong.en;
-        } else {
-          currentTfIsTrue = true;
-          document.getElementById('tf-meaning').textContent = current.en;
-        }
-      };
-
-      const handleTfChoice = (userChoice) => {
-        if (tfLocked) return;
-        tfLocked = true;
-
-        const current = tfQuestions[tfIndex];
-        const fb = document.getElementById('tf-feedback');
-        document.getElementById('tfTrueBtn').disabled = true;
-        document.getElementById('tfFalseBtn').disabled = true;
-
-        if (userChoice === currentTfIsTrue) {
-          playSound('correct');
-          tfScore++;
-          document.getElementById('tf-score-box').textContent = `Score: ${tfScore}`;
-          fb.innerHTML = `<span class="text-emerald-600 font-extrabold">✅ Correct!</span>`;
-          setTimeout(() => {
-            tfIndex++;
-            renderTfQuestion();
-          }, 750);
-        } else {
-          playSound('incorrect');
-          fb.innerHTML = `
-            <div class="flex flex-col items-center gap-2.5 pt-1">
-              <span class="text-red-600 font-extrabold">❌ Incorrect! <strong>${current.vn}</strong> = <strong class="underline">${current.en}</strong></span>
-              <button type="button" id="tfContinueBtn" class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-black rounded-xl text-xs sm:text-sm shadow-md cursor-pointer transition">
-                Continue →
-              </button>
-            </div>
-          `;
-          document.getElementById('tfContinueBtn').addEventListener('click', () => {
-            tfIndex++;
-            renderTfQuestion();
-          });
-        }
-      };
-
       // ================= 6. FULL LIST =================
       const renderFullList = () => {
         document.getElementById('list-total-count').textContent = `${vocabData.length} Words`;
