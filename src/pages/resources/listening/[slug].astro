@@ -406,5 +406,19 @@ const otherLessons = [...sameLevelLessons].sort(() => Math.random() - 0.5).slice
 
       });
     });
+
+    // Tải cả file audio về để tua được (server hiện không hỗ trợ Range)
+    [audioNorth, audioSouth].forEach(async (audio) => {
+      const url = audio?.querySelector('source')?.src;
+      if (!url) return;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const blob = await res.blob();
+        audio.src = URL.createObjectURL(blob);
+      } catch (e) {
+        console.error('Không tải được audio:', url, e);
+      }
+    });
   </script>
 </Layout>
