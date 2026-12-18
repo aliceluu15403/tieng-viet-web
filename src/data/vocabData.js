@@ -255,7 +255,7 @@ export default {
       { vn: "đi / chạy bộ", en: "to walk / jog" },
       { vn: "rửa tay", en: "to wash hands" },
       { vn: "đi tắm / tắm", en: "to take a bath / shower" },
-      { vn: "mặc quần áo", en: "to wear clothes / get dressed" },
+      { vn: "mặc quần áo/ thay đồ", en: "to wear clothes / get dressed" },
       { vn: "học tiếng Việt", en: "to study Vietnamese" },
       { vn: "chơi game", en: "to play games" },
       { vn: "nghe nhạc", en: "to listen to music" },

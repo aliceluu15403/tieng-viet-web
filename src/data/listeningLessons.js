@@ -1121,5 +1121,70 @@ createLesson({
     ['Vậy là tốt. Nhưng con cũng nhớ giữ gìn sức khỏe, đừng vì công việc mà thức khuya quá.', 'That is good. But remember to take care of your health too. Do not stay up too late because of work.'],
     ['Dạ. Con sẽ sắp xếp qua thăm ông bà thường xuyên hơn.', 'Yes. I will arrange to visit you and grandma more often.']
   ]
+}),
+// 18. CHECK-IN AT THE AIRPORT
+createLesson({
+  slug: 'airport-check-in',
+  title: 'Check-in at the Airport',
+  level: 'Elementary (A2)',
+  description: 'Practice essential airport check-in phrases, handling checked baggage, choosing a seat, and asking for directions to your gate.',
+  audioNorthFile: 'airport-check-in-north.wav',
+  audioSouthFile: 'airport-check-in-south.wav',
+  quizNorth: [
+    ["1. Nhân viên muốn xem gì?", ["Hộ chiếu", "Vé máy bay", "Điện thoại", "Cả A và B"], 3, "The staff asks for his passport and flight ticket (\"hộ chiếu và vé máy bay\")."],
+    ["2. Anh có mấy cái vali?", ["1", "2", "3", "Không có"], 1, "He has 2 suitcases (\"anh có 2 cái vali\")."],
+    ["3. Anh muốn ngồi ở đâu?", ["Cạnh cửa sổ", "Cạnh lối đi", "Ở giữa", "Gần cửa"], 0, "He wants a window seat (\"ngồi cạnh cửa sổ\")."],
+    ["4. Anh ra cửa số mấy?", ["Số 10", "Số 11", "Số 12", "Số 13"], 2, "He goes to gate 12 (\"cửa số 12\")."],
+    ["5. Đi đến đó thế nào?", ["Đi thẳng rồi rẽ phải", "Đi thẳng rồi rẽ trái", "Đi lên tầng", "Đi thẳng"], 1, "Go straight and turn left (\"đi thẳng rồi rẽ trái\")."]
+  ],
+  quizSouth: [
+    ["1. Nhân viên muốn coi gì?", ["Hộ chiếu", "Vé máy bay", "Điện thoại", "Cả A và B"], 3, "The staff asks for his passport and flight ticket (\"hộ chiếu và vé máy bay\")."],
+    ["2. Anh có mấy cái vali?", ["1", "2", "3", "Không có"], 1, "He has 2 suitcases (\"anh có 2 cái vali\")."],
+    ["3. Anh muốn ngồi ở đâu?", ["Kế cửa sổ", "Kế lối đi", "Ở giữa", "Gần cửa"], 0, "He wants a window seat (\"ngồi kế cửa sổ\")."],
+    ["4. Anh ra cửa số mấy?", ["Số 10", "Số 11", "Số 12", "Số 13"], 2, "He goes to gate 12 (\"cửa số 12\")."],
+    ["5. Đi tới cửa số 12 thế nào?", ["Đi thẳng rồi quẹo phải", "Đi thẳng rồi quẹo trái", "Đi lên lầu", "Đi thẳng"], 1, "Go straight and turn left (\"đi thẳng rồi quẹo trái\")."]
+  ],
+  vocabNorth: [
+    ['hộ chiếu', 'NOUN', 'passport'],
+    ['hành lý ký gửi', 'NOUN', 'checked baggage'],
+    ['thẻ lên máy bay', 'NOUN', 'boarding pass'],
+    ['cạnh cửa sổ', 'PHRASE', 'window seat / next to the window'],
+    ['rẽ trái', 'VERB', 'to turn left']
+  ],
+  vocabSouth: [
+    ['hộ chiếu', 'NOUN', 'passport'],
+    ['hành lý ký gửi', 'NOUN', 'checked baggage'],
+    ['thẻ lên máy bay', 'NOUN', 'boarding pass'],
+    ['kế cửa sổ', 'PHRASE', 'window seat / next to the window'],
+    ['quẹo trái', 'VERB', 'to turn left']
+  ],
+  transcriptNorth: [
+    ['Anh cho em xem hộ chiếu và vé máy bay nha.', 'Could I see your passport and flight ticket, please?'],
+    ['Đây em.', 'Here you go.'],
+    ['Anh có hành lý ký gửi không ạ?', 'Do you have any checked baggage?'],
+    ['Có, anh có 2 cái vali.', 'Yes, I have 2 suitcases.'],
+    ['Dạ, anh đặt vali lên cân giúp em nhé.', 'Yes, please put the suitcases on the scale for me.'],
+    ['Ok em.', 'Okay.'],
+    ['Anh muốn ngồi cạnh cửa sổ hay cạnh lối đi?', 'Would you like a window seat or an aisle seat?'],
+    ['Anh muốn ngồi cạnh cửa sổ.', 'I would like a window seat.'],
+    ['Dạ được ạ. Đây là thẻ lên máy bay của anh. Anh ra cửa số 12 nha.', 'Sure. Here is your boarding pass. Please go to gate 12.'],
+    ['Cửa số 12 ở đâu em?', 'Where is gate 12?'],
+    ['Anh đi thẳng rồi rẽ trái nhé.', 'Go straight and then turn left.'],
+    ['Rồi, cảm ơn em nhé.', 'Got it, thank you.']
+  ],
+  transcriptSouth: [
+    ['Anh cho em xem hộ chiếu và vé máy bay nha.', 'Could I see your passport and flight ticket, please?'],
+    ['Đây em.', 'Here you go.'],
+    ['Anh có hành lý ký gửi không ạ?', 'Do you have any checked baggage?'],
+    ['Có, anh có 2 cái vali.', 'Yes, I have 2 suitcases.'],
+    ['Dạ, anh để vali lên cân giùm em nha.', 'Yes, please put the suitcases on the scale for me.'],
+    ['Ok em.', 'Okay.'],
+    ['Anh muốn ngồi kế cửa sổ hay kế lối đi?', 'Would you like a window seat or an aisle seat?'],
+    ['Anh muốn ngồi kế cửa sổ.', 'I would like a window seat.'],
+    ['Dạ được ạ. Đây là thẻ lên máy bay của anh. Anh ra cửa số 12 nha.', 'Sure. Here is your boarding pass. Please go to gate 12.'],
+    ['Cửa số 12 ở đâu em?', 'Where is gate 12?'],
+    ['Anh đi thẳng rồi quẹo trái nha.', 'Go straight and then turn left.'],
+    ['Rồi, cảm ơn em nha.', 'Got it, thank you.']
+  ]
 })
 ];
