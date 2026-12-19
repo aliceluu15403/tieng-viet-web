@@ -468,6 +468,22 @@ export default {
       { vn: "Làm đổ", en: "Spill / Knock over" }
     ]
 },
+"body_parts_expert": {
+    title: "Body Parts",
+    type: "free",
+    words: [
+      { vn: "Đầu", en: "Head" },
+      { vn: "Mắt", en: "Eye" },
+      { vn: "Mũi", en: "Nose" },
+      { vn: "Tai", en: "Ear" },
+      { vn: "Miệng", en: "Mouth" },
+      { vn: "Tay", en: "Hand / Arm" },
+      { vn: "Đùi", en: "Thigh" },
+      { vn: "Chân", en: "Leg / Foot" },
+      { vn: "Đầu gối", en: "Knee" },
+      { vn: "Bụng", en: "Belly / Stomach" }
+    ]
+  },
   "kitchen_south": {
     title: "Kitchen",
     type: "locked",
